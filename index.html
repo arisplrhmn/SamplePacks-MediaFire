@@ -1,40 +1,54 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediaFire Samples Packs by arisplrfifteen</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-surface: rgba(255, 255, 255, 0.92);
+            --border-subtle: rgba(15, 23, 42, 0.08);
+        }
+
+        html.dark {
+            --bg-primary: #071120;
+            --bg-surface: rgba(12, 25, 46, 0.85);
+            --border-subtle: rgba(148, 163, 184, 0.14);
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0b0f17;
-            color: #f3f4f6;
+            background-color: var(--bg-primary);
             overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .glass-card {
-            background: rgba(17, 24, 39, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .pro-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 8px 24px -12px rgba(2, 132, 199, 0.12);
         }
 
-        ::-webkit-scrollbar {
-            width: 4px;
-            height: 0px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0f17;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1f2937;
-            border-radius: 4px;
-        }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -44,171 +58,347 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col pb-10 max-w-full">
+<body class="min-h-screen flex flex-col pb-12 text-slate-900 dark:text-slate-100 antialiased">
+
+    <!-- Unified MediaFire SVG Icon Template (used for branding, projects.json, & default items) -->
+    <svg id="mf-icon-template" class="hidden" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4.5 16.5C3.1 15.6 2.5 14 3 12.4C3.5 10.9 5 10 6.5 10.2C7.4 7.3 10.2 5.5 13.3 5.8C16.5 6.1 19 8.7 19.2 11.9C20.7 12.3 21.8 13.7 21.7 15.3C21.6 17.2 20 18.6 18.1 18.6H6.5C5.8 18.6 5.1 18.3 4.6 17.8L4.5 16.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M9.5 14.8L12 12.3L14.5 14.8M12 12.5V16.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
 
     <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 glass-card border-b border-gray-800/80 bg-opacity-95 backdrop-blur-md">
-        <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
-            
-            <!-- Brand / Logo -->
-            <div class="flex items-center gap-2">
-                <div class="p-2 rounded-xl bg-orange-500/20 border border-orange-500/30 text-orange-500">
-                    <i data-lucide="flame" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
-                        arisplrhmn <span class="text-xs font-semibold text-orange-400 bg-orange-500/10 px-2.5 py-0.5 rounded-full border border-orange-500/20">MediaFire</span>
+    <!-- Header / Navbar (Minimalist + Uploadable Top-Left Brand Icon) -->
+    <header class="sticky top-0 z-40 pro-card border-b border-blue-100/80 dark:border-blue-900/50">
+        <div class="w-full max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+            <!-- Brand / Logo (Click to Upload / Change Icon) -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <label for="brandIconInput" title="Klik untuk upload / ganti icon kiri atas" class="group relative w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shadow-blue-600/25 cursor-pointer overflow-hidden flex-shrink-0 transition hover:ring-2 hover:ring-blue-400/60">
+                    <span id="brandIconSlot" class="w-full h-full flex items-center justify-center">
+                        <!-- Rendered via JS -->
+                    </span>
+                    <span class="absolute inset-0 bg-slate-950/65 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                        <i data-lucide="camera" class="w-3.5 h-3.5 text-white"></i>
+                    </span>
+                </label>
+                <input type="file" id="brandIconInput" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" onchange="handleBrandIconUpload(event)" class="hidden">
+
+                <div class="flex items-center gap-2 min-w-0">
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+                        arisplrhmn
                     </h1>
+                    <button type="button" onclick="resetBrandIcon()" title="Reset icon ke default" class="hidden sm:inline-flex items-center text-[10px] font-semibold text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                        reset icon
+                    </button>
                 </div>
             </div>
 
-            <!-- Export / Import buttons -->
-            <div class="flex items-center gap-1.5">
-                <button onclick="exportJSON()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-gray-800/90 hover:bg-gray-700 text-orange-400 border border-orange-500/30 flex items-center gap-1.5 transition shadow-sm">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor
+            <!-- Minimalist Controls: Theme, Export, Import -->
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="Ganti Mode Gelap/Terang" class="w-9 h-9 rounded-xl bg-slate-100/90 hover:bg-blue-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-blue-700 dark:text-blue-300 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center transition">
+                    <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
                 </button>
-                <label class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-gray-800/90 hover:bg-gray-700 text-purple-400 border border-purple-500/30 flex items-center gap-1.5 cursor-pointer transition shadow-sm">
-                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> Impor
+                <button onclick="exportProjectsJSON()" title="Ekspor projects.json" class="h-9 px-3 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1.5 transition">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">projects.json</span>
+                </button>
+                <label title="Impor JSON" class="h-9 px-3 rounded-xl text-xs font-semibold bg-white hover:bg-blue-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 flex items-center gap-1.5 cursor-pointer transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Impor</span>
                     <input type="file" id="importFile" onchange="importJSON(event)" accept=".json" class="hidden">
                 </label>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Area -->
-    <main class="w-full max-w-7xl mx-auto px-3 sm:px-6 pt-6 flex-grow">
+    <!-- Main Content -->
+    <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 flex-grow space-y-5">
 
-        <!-- MEDIAFIRE MAIN SECTION -->
-        <section class="space-y-4">
-            
-            <!-- Header Section -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 glass-card p-4 sm:p-5 rounded-2xl border border-orange-500/20 bg-gradient-to-r from-orange-950/20 via-gray-900/80 to-amber-950/20">
-                <div>
-                    <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-                        <i data-lucide="flame" class="w-6 h-6 text-orange-500"></i> MediaFire
+        <!-- Hero / Action Banner -->
+        <section class="pro-card rounded-2xl p-5 sm:p-6 border-blue-200/70 dark:border-blue-800/50 bg-gradient-to-br from-blue-600/[0.06] via-transparent to-sky-500/[0.06]">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold text-blue-700 dark:text-blue-300">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                        Satu Icon MediaFire • Upload Icon Gambar Kustom
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        MediaFire Samples &amp; Links
                     </h2>
-                    <p class="text-xs text-gray-400 mt-1">Simpan, cari, dan kelola semua tautan unduhan MediaFire Anda di satu tempat</p>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+                        Kelola tautan unduhan MediaFire dengan tampilan profesional putih-biru, dukungan mode gelap &amp; terang, serta unggah gambar ikon khusus per berkas.
+                    </p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="openModalCategoryManager()" class="px-3 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-orange-400 border border-orange-500/30 font-semibold text-xs flex items-center gap-1.5 transition">
-                        <i data-lucide="folder-cog" class="w-4 h-4"></i> Kelola Kategori
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openModalCategoryManager()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 font-semibold text-xs flex items-center gap-1.5 transition">
+                        <i data-lucide="folder-cog" class="w-4 h-4"></i> Kategori
                     </button>
-                    <button onclick="openModalAddNew()" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-lg shadow-orange-600/20 transition">
+                    <button onclick="openModalAddNew()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-md shadow-blue-600/25 transition">
                         <i data-lucide="plus" class="w-4 h-4"></i> Tambah Link
                     </button>
                 </div>
             </div>
-
-            <!-- Search Bar & Filter Kategori -->
-            <div class="glass-card p-3.5 rounded-2xl border border-gray-800 flex flex-col sm:flex-row gap-3 items-center justify-between">
-                <div class="relative w-full sm:w-1/2">
-                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="mfSearchInput" oninput="renderMediafire()" placeholder="Cari nama file atau link MediaFire..." class="w-full bg-gray-900 border border-gray-800 rounded-xl pl-10 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-orange-500 transition">
-                </div>
-                <div class="w-full sm:w-auto flex items-center gap-2">
-                    <span class="text-xs text-gray-400 flex-shrink-0">Filter:</span>
-                    <select id="mfCategoryFilter" onchange="renderMediafire()" class="w-full sm:w-auto bg-gray-900 border border-gray-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500 transition">
-                    </select>
-                </div>
-            </div>
-
-            <!-- Total Stats Banner -->
-            <div class="flex items-center justify-between px-1 text-xs text-gray-400">
-                <span id="totalLinksCount" class="font-semibold">Total Tautan: <span class="text-orange-400 font-bold">0</span></span>
-            </div>
-
-            <!-- Scrollable Link Container -->
-            <div id="mediafireList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 min-h-[50vh]"></div>
-
         </section>
 
+        <!-- Search & Filter Bar -->
+        <section class="pro-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="relative flex-grow">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="mfSearchInput" oninput="renderMediafire()" placeholder="Cari nama file, kategori, atau tautan MediaFire..." class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+            </div>
+
+            <div class="flex items-center gap-2 sm:w-auto">
+                <label for="mfCategoryFilter" class="text-xs font-medium text-slate-500 dark:text-slate-400 flex-shrink-0">Kategori:</label>
+                <select id="mfCategoryFilter" onchange="renderMediafire()" class="w-full sm:w-44 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+                </select>
+            </div>
+        </section>
+
+        <!-- Stats & Schema Note -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500 dark:text-slate-400">
+            <div id="totalLinksCount" class="font-semibold">Total Tautan: <span class="text-blue-600 dark:text-blue-400 font-bold">0</span></div>
+        </div>
+
+        <!-- MediaFire Links Grid -->
+        <section id="mediafireList" class="grid grid-cols-1 md:grid-cols-2 gap-4 min-h-[45vh]"></section>
     </main>
 
-    <!-- Toast Notification Copy Text -->
-    <div id="toastCopy" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-xl border border-emerald-400 flex items-center gap-2">
-        <i data-lucide="check" class="w-4 h-4"></i> Link berhasil disalin!
+    <!-- Toast Notification -->
+    <div id="toastMessage" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-blue-600 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl border border-blue-400/40 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        <span id="toastText">Berhasil!</span>
     </div>
 
-    <!-- ================= MODALS ================= -->
+    <!-- Modal: Add / Edit MediaFire Link + Custom Image Upload -->
+    <div id="modalMediafire" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="pro-card rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 border border-blue-200/60 dark:border-blue-800/60 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="modalMediafireTitle" class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                    </span>
+                    Simpan Link MediaFire
+                </h3>
+                <button onclick="closeModal('modalMediafire')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
 
-    <!-- Modal MediaFire (Tambah & Edit) -->
-    <div id="modalMediafire" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-sm w-full p-5 space-y-4 border border-gray-700">
-            <h3 id="modalMediafireTitle" class="text-base font-bold text-white flex items-center gap-2">
-                <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i> Simpan Link MediaFire
-            </h3>
-            <form onsubmit="handleMediafireSubmit(event)" class="space-y-3">
+            <form onsubmit="handleMediafireSubmit(event)" class="space-y-3.5">
                 <input type="hidden" id="editMediafireId">
+                <input type="hidden" id="mfCustomIconData">
+
                 <div>
-                    <label class="text-[11px] text-gray-400 block mb-1">Nama File / Berkas</label>
-                    <input type="text" id="mfName" placeholder="Contoh: Mod APK / Dokumen N3" required class="w-full bg-gray-900 border border-gray-800 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-orange-500">
+                    <label class="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Nama File / Berkas</label>
+                    <input type="text" id="mfName" placeholder="Contoh: Drum Kit Pack Vol. 1" required class="w-full bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
                 </div>
-                <div>
-                    <label class="text-[11px] text-gray-400 block mb-1">Kategori</label>
-                    <select id="mfCategory" class="w-full bg-gray-900 border border-gray-800 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-orange-500">
-                    </select>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Kategori</label>
+                        <select id="mfCategory" class="w-full bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Link MediaFire</label>
+                        <input type="url" id="mfUrl" placeholder="https://www.mediafire.com/file/..." required class="w-full bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                    </div>
                 </div>
-                <div>
-                    <label class="text-[11px] text-gray-400 block mb-1">Link MediaFire</label>
-                    <input type="url" id="mfUrl" placeholder="https://www.mediafire.com/file/..." required class="w-full bg-gray-900 border border-gray-800 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-orange-500">
-                </div>
-                <div class="flex items-center justify-end gap-2 pt-2 border-t border-gray-800">
-                    <button type="button" onclick="closeModal('modalMediafire')" class="px-3.5 py-1.5 rounded-xl bg-gray-800 text-gray-300 text-xs">Batal</button>
-                    <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold shadow-lg shadow-orange-600/20">Simpan</button>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="closeModal('modalMediafire')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-md shadow-blue-600/20 transition">
+                        Simpan Link
+                    </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Modal Kelola Kategori MediaFire -->
-    <div id="modalCategories" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-sm w-full p-5 space-y-4 border border-gray-700">
+    <!-- Modal: Category Manager -->
+    <div id="modalCategories" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="pro-card rounded-2xl max-w-sm w-full p-5 space-y-4 border border-blue-200/60 dark:border-blue-800/60">
             <div class="flex justify-between items-center">
-                <h3 class="text-base font-bold text-white flex items-center gap-2">
-                    <i data-lucide="folder-cog" class="w-4 h-4 text-orange-400"></i> Kelola Kategori
+                <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="folder-cog" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i> Kelola Kategori
                 </h3>
-                <button onclick="closeModal('modalCategories')" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+                <button onclick="closeModal('modalCategories')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
             </div>
             <form onsubmit="handleAddCategory(event)" class="flex gap-2">
-                <input type="text" id="newCatName" placeholder="Nama Kategori Baru" required class="flex-grow bg-gray-900 border border-gray-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500">
-                <button type="submit" class="px-3 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs flex-shrink-0">
+                <input type="text" id="newCatName" placeholder="Nama Kategori Baru" required class="flex-grow bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex-shrink-0 transition">
                     + Tambah
                 </button>
             </form>
-            <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="categoryListContainer">
-            </div>
+            <div class="space-y-2 max-h-60 overflow-y-auto pr-1" id="categoryListContainer"></div>
         </div>
     </div>
 
-    <!-- SCRIPT UTAMA -->
     <script>
+        // Single unified MediaFire SVG markup used across projects.json & default items
+        const MEDIAFIRE_ICON_SVG = `
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.5 16.5C3.1 15.6 2.5 14 3 12.4C3.5 10.9 5 10 6.5 10.2C7.4 7.3 10.2 5.5 13.3 5.8C16.5 6.1 19 8.7 19.2 11.9C20.7 12.3 21.8 13.7 21.7 15.3C21.6 17.2 20 18.6 18.1 18.6H6.5C5.8 18.6 5.1 18.3 4.6 17.8L4.5 16.5Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9.5 14.8L12 12.3L14.5 14.8M12 12.5V16.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        `;
+
+        const STORAGE_KEY = 'mediafire_projects_pro_v1';
+        const THEME_KEY = 'mediafire_theme_mode';
+
         const defaultData = {
-            mediafireLinks: [],
-            mediafireCategories: ["Umum", "Dokumen", "Aplikasi", "Game", "Video"]
+            icon: 'mediafire', // Single unified icon key for projects.json
+            brandIcon: '', // Custom top-left brand icon (data URL)
+            mediafireCategories: ['Umum', 'Sample Pack', 'Aplikasi', 'Dokumen', 'Video'],
+            mediafireLinks: []
         };
 
-        let state = JSON.parse(localStorage.getItem('mediafire_repo_db')) || defaultData;
+        let state = loadState();
 
-        if(!state.mediafireLinks) state.mediafireLinks = [];
-        if(!state.mediafireCategories) state.mediafireCategories = ["Umum", "Dokumen", "Aplikasi", "Game", "Video"];
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(defaultData);
+                const parsed = JSON.parse(raw);
+                return {
+                    icon: 'mediafire',
+                    brandIcon: typeof parsed.brandIcon === 'string' ? parsed.brandIcon : '',
+                    mediafireCategories: Array.isArray(parsed.mediafireCategories) && parsed.mediafireCategories.length
+                        ? parsed.mediafireCategories
+                        : [...defaultData.mediafireCategories],
+                    mediafireLinks: Array.isArray(parsed.mediafireLinks) ? parsed.mediafireLinks : []
+                };
+            } catch (err) {
+                console.error('Failed to load state:', err);
+                return structuredClone(defaultData);
+            }
+        }
 
         function saveState() {
-            localStorage.setItem('mediafire_repo_db', JSON.stringify(state));
+            state.icon = 'mediafire';
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             renderApp();
         }
 
+        // Top-left brand icon upload / replace / reset
+        function renderBrandIcon() {
+            const slot = document.getElementById('brandIconSlot');
+            if (!slot) return;
+            if (state.brandIcon) {
+                slot.innerHTML = `<img src="${escapeAttr(state.brandIcon)}" alt="Brand Icon" class="w-full h-full object-cover">`;
+            } else {
+                slot.innerHTML = MEDIAFIRE_ICON_SVG;
+            }
+        }
+
+        function handleBrandIconUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            if (file.size > 512 * 1024 && file.type !== 'image/svg+xml') {
+                showToast('Ukuran icon maksimal 512KB.');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target.result;
+                if (file.type === 'image/svg+xml') {
+                    state.brandIcon = dataUrl;
+                    saveState();
+                    showToast('Icon kiri atas diperbarui.');
+                    event.target.value = '';
+                    return;
+                }
+
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const size = 128;
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, size, size);
+
+                    const ratio = Math.min(size / img.width, size / img.height);
+                    const w = img.width * ratio;
+                    const h = img.height * ratio;
+                    const x = (size - w) / 2;
+                    const y = (size - h) / 2;
+                    ctx.drawImage(img, x, y, w, h);
+
+                    state.brandIcon = canvas.toDataURL('image/png', 0.9);
+                    saveState();
+                    showToast('Icon kiri atas diperbarui.');
+                };
+                img.onerror = () => showToast('Gagal memuat icon.');
+                img.src = dataUrl;
+                event.target.value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetBrandIcon() {
+            state.brandIcon = '';
+            saveState();
+            showToast('Icon kiri atas dikembalikan ke default.');
+        }
+
+        // Theme management (Light / Dark)
+        function initTheme() {
+            const saved = localStorage.getItem(THEME_KEY) || 'dark';
+            applyTheme(saved);
+        }
+
+        function applyTheme(mode) {
+            const html = document.documentElement;
+            if (mode === 'dark') {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+            localStorage.setItem(THEME_KEY, mode);
+            updateThemeIcon(mode);
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            applyTheme(isDark ? 'light' : 'dark');
+        }
+
+        function updateThemeIcon(mode) {
+            const icon = document.getElementById('themeIcon');
+            if (!icon) return;
+            icon.setAttribute('data-lucide', mode === 'dark' ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
         function openModal(modalId) {
-            if(modalId === 'modalMediafire') {
+            if (modalId === 'modalMediafire') {
                 populateCategoryDropdowns();
-                if (!document.getElementById('editMediafireId').value) {
-                    document.getElementById('modalMediafireTitle').innerText = 'Simpan Link MediaFire';
+                const editId = document.getElementById('editMediafireId').value;
+                if (!editId) {
+                    document.getElementById('modalMediafireTitle').innerHTML = `
+                        <span class="w-7 h-7 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                        </span>
+                        Simpan Link MediaFire
+                    `;
                     document.getElementById('mfName').value = '';
                     document.getElementById('mfUrl').value = '';
                     document.getElementById('mfCategory').value = state.mediafireCategories[0] || 'Umum';
                 }
             }
             const modal = document.getElementById(modalId);
-            if(modal) modal.classList.remove('hidden');
+            if (modal) {
+                modal.classList.remove('hidden');
+                lucide.createIcons();
+            }
         }
 
         function openModalAddNew() {
@@ -218,26 +408,30 @@
 
         function closeModal(modalId) {
             const modal = document.getElementById(modalId);
-            if(modal) modal.classList.add('hidden');
+            if (modal) modal.classList.add('hidden');
         }
 
         function renderApp() {
+            renderBrandIcon();
             renderMediafire();
             lucide.createIcons();
         }
 
         function populateCategoryDropdowns() {
-            const categories = state.mediafireCategories || ["Umum"];
+            const categories = state.mediafireCategories || ['Umum'];
             const filterSelect = document.getElementById('mfCategoryFilter');
-            if (filterSelect && filterSelect.options.length <= 1) {
+            if (filterSelect) {
                 const currentFilter = filterSelect.value || 'Semua';
-                filterSelect.innerHTML = `<option value="Semua">Semua Kategori</option>` + categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
-                filterSelect.value = currentFilter;
+                filterSelect.innerHTML =
+                    `<option value="Semua">Semua Kategori</option>` +
+                    categories.map(cat => `<option value="${escapeAttr(cat)}">${escapeHtml(cat)}</option>`).join('');
+                filterSelect.value = ['Semua', ...categories].includes(currentFilter) ? currentFilter : 'Semua';
             }
+
             const modalSelect = document.getElementById('mfCategory');
             if (modalSelect) {
                 const currentVal = modalSelect.value;
-                modalSelect.innerHTML = categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+                modalSelect.innerHTML = categories.map(cat => `<option value="${escapeAttr(cat)}">${escapeHtml(cat)}</option>`).join('');
                 if (currentVal && categories.includes(currentVal)) {
                     modalSelect.value = currentVal;
                 }
@@ -253,15 +447,14 @@
             const container = document.getElementById('categoryListContainer');
             if (!container) return;
 
-            const categories = state.mediafireCategories || [];
-            container.innerHTML = categories.map((cat, index) => `
-                <div class="flex items-center justify-between p-2 rounded-xl bg-gray-900/80 border border-gray-800">
-                    <span class="text-xs text-white font-semibold">${cat}</span>
+            container.innerHTML = state.mediafireCategories.map((cat, index) => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+                    <span class="text-xs text-slate-900 dark:text-white font-semibold">${escapeHtml(cat)}</span>
                     <div class="flex items-center gap-1">
-                        <button onclick="editCategory(${index})" class="text-gray-400 hover:text-amber-400 p-1" title="Edit Kategori">
+                        <button onclick="editCategory(${index})" class="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 p-1 rounded-lg transition" title="Edit Kategori">
                             <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
                         </button>
-                        <button onclick="deleteCategory(${index})" class="text-gray-400 hover:text-rose-400 p-1" title="Hapus Kategori">
+                        <button onclick="deleteCategory(${index})" class="text-slate-400 hover:text-rose-500 p-1 rounded-lg transition" title="Hapus Kategori">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -277,48 +470,41 @@
             if (!name) return;
 
             if (state.mediafireCategories.includes(name)) {
-                alert('Kategori sudah ada!');
+                showToast('Kategori sudah ada.');
                 return;
             }
 
             state.mediafireCategories.push(name);
             input.value = '';
-            document.getElementById('mfCategoryFilter').innerHTML = '';
             saveState();
             renderCategoryManager();
+            showToast('Kategori ditambahkan.');
         }
 
         function editCategory(index) {
             const oldName = state.mediafireCategories[index];
             const newName = prompt('Edit nama kategori:', oldName);
-            if (!newName || newName.trim() === '' || newName === oldName) return;
+            if (!newName || !newName.trim() || newName.trim() === oldName) return;
 
-            const trimmedName = newName.trim();
-            state.mediafireCategories[index] = trimmedName;
-
-            (state.mediafireLinks || []).forEach(link => {
-                if (link.category === oldName) link.category = trimmedName;
+            const trimmed = newName.trim();
+            state.mediafireCategories[index] = trimmed;
+            state.mediafireLinks.forEach(link => {
+                if (link.category === oldName) link.category = trimmed;
             });
-            document.getElementById('mfCategoryFilter').innerHTML = '';
-
             saveState();
             renderCategoryManager();
         }
 
         function deleteCategory(index) {
-            const catName = state.mediafireCategories[index];
-
             if (state.mediafireCategories.length <= 1) {
-                alert('Minimal harus ada 1 kategori!');
+                showToast('Minimal harus ada 1 kategori.');
                 return;
             }
-
-            const fallbackCat = state.mediafireCategories.find((_, i) => i !== index) || state.mediafireCategories[0];
-            (state.mediafireLinks || []).forEach(link => {
-                if (link.category === catName) link.category = fallbackCat;
+            const catName = state.mediafireCategories[index];
+            const fallback = state.mediafireCategories.find((_, i) => i !== index) || 'Umum';
+            state.mediafireLinks.forEach(link => {
+                if (link.category === catName) link.category = fallback;
             });
-            document.getElementById('mfCategoryFilter').innerHTML = '';
-
             state.mediafireCategories.splice(index, 1);
             saveState();
             renderCategoryManager();
@@ -327,110 +513,127 @@
         function renderMediafire() {
             populateCategoryDropdowns();
             const container = document.getElementById('mediafireList');
-            if(!container) return;
+            if (!container) return;
 
-            const searchQuery = (document.getElementById('mfSearchInput')?.value || '').toLowerCase().trim();
-            const selectedCategory = document.getElementById('mfCategoryFilter')?.value || 'Semua';
+            const query = (document.getElementById('mfSearchInput')?.value || '').toLowerCase().trim();
+            const selectedCat = document.getElementById('mfCategoryFilter')?.value || 'Semua';
 
-            let filteredLinks = state.mediafireLinks || [];
-
-            if (selectedCategory !== 'Semua') {
-                filteredLinks = filteredLinks.filter(item => (item.category || 'Umum') === selectedCategory);
+            let list = state.mediafireLinks;
+            if (selectedCat !== 'Semua') {
+                list = list.filter(item => (item.category || 'Umum') === selectedCat);
             }
-
-            if (searchQuery !== '') {
-                filteredLinks = filteredLinks.filter(item => 
-                    (item.name || '').toLowerCase().includes(searchQuery) || 
-                    (item.url || '').toLowerCase().includes(searchQuery) ||
-                    (item.category || '').toLowerCase().includes(searchQuery)
+            if (query) {
+                list = list.filter(item =>
+                    (item.name || '').toLowerCase().includes(query) ||
+                    (item.url || '').toLowerCase().includes(query) ||
+                    (item.category || '').toLowerCase().includes(query)
                 );
             }
 
-            const totalCountEl = document.getElementById('totalLinksCount');
-            if(totalCountEl) {
-                totalCountEl.innerHTML = `Total Tautan: <span class="text-orange-400 font-bold">${filteredLinks.length}</span>`;
+            const countEl = document.getElementById('totalLinksCount');
+            if (countEl) {
+                countEl.innerHTML = `Total Tautan: <span class="text-blue-600 dark:text-blue-400 font-bold">${list.length}</span>`;
             }
 
-            if(filteredLinks.length === 0) {
-                container.innerHTML = `<div class="col-span-1 md:col-span-2 flex flex-col items-center justify-center py-12 text-gray-500">
-                    <i data-lucide="flame-off" class="w-10 h-10 mb-2 opacity-50"></i>
-                    <p class="text-xs italic">Tidak ada tautan MediaFire yang ditemukan.</p>
-                </div>`;
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-1 md:col-span-2 pro-card rounded-2xl flex flex-col items-center justify-center py-14 text-slate-400">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3">
+                            ${MEDIAFIRE_ICON_SVG}
+                        </div>
+                        <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Belum ada tautan MediaFire</p>
+                        <p class="text-xs text-slate-400 mt-1">Klik "Tambah Link" untuk menyimpan berkas dan mengunggah ikon kustom.</p>
+                    </div>
+                `;
                 return;
             }
 
-            container.innerHTML = filteredLinks.map(item => `
-                <div class="glass-card rounded-2xl p-4 border border-orange-500/20 space-y-3 relative flex flex-col justify-between hover:border-orange-500/40 transition">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 truncate">
-                                <div class="p-2 rounded-xl bg-orange-500/10 text-orange-400 flex-shrink-0">
-                                    <i data-lucide="flame" class="w-4 h-4"></i>
+            container.innerHTML = list.map(item => {
+                return `
+                    <article class="pro-card rounded-2xl p-4 sm:p-5 border-blue-100 dark:border-slate-800 hover:border-blue-400/60 dark:hover:border-blue-500/50 flex flex-col justify-between gap-3 transition">
+                        <div class="space-y-2.5">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate" title="${escapeAttr(item.name)}">${escapeHtml(item.name)}</h3>
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">
+                                            ${escapeHtml(item.category || 'Umum')}
+                                        </span>
+                                    </div>
                                 </div>
-                                <div class="truncate">
-                                    <h3 class="text-xs sm:text-sm font-bold text-white truncate" title="${item.name}">${item.name}</h3>
-                                    <span class="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-300 border border-orange-500/20">${item.category || 'Umum'}</span>
+
+                                <div class="flex items-center gap-1 flex-shrink-0">
+                                    <button onclick="openEditMediafireModal('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 transition" title="Edit Link">
+                                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="deleteMediafire('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-slate-800 transition" title="Hapus Link">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-1 flex-shrink-0">
-                                <button onclick="openEditMediafireModal('${item.id}')" class="text-gray-400 hover:text-orange-400 p-1 transition" title="Edit Link">
-                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <button onclick="deleteMediafire('${item.id}')" class="text-gray-500 hover:text-rose-400 p-1 transition" title="Hapus Link">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
+
+                            <div class="bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] leading-snug text-blue-700 dark:text-blue-300 font-mono truncate select-all">
+                                ${escapeHtml(item.url)}
                             </div>
                         </div>
-                        <div class="bg-gray-900/90 border border-gray-800 rounded-xl p-2.5 text-xs text-orange-300 font-mono truncate select-all">
-                            ${item.url}
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="copyUrlDirect('${escapeAttr(item.url)}')" class="py-2 rounded-xl bg-slate-100 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Link
+                            </button>
+                            <a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm shadow-blue-600/20 transition">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka Link
+                            </a>
                         </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button onclick="copyUrlDirect('${item.url}')" class="py-1.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 font-semibold text-xs flex items-center justify-center gap-1 transition">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Link
-                        </button>
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs flex items-center justify-center gap-1 transition shadow-lg shadow-orange-600/20">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka Link
-                        </a>
-                    </div>
-                </div>
-            `).join('');
+                    </article>
+                `;
+            }).join('');
+
             lucide.createIcons();
         }
 
         function openEditMediafireModal(id) {
-            const m = state.mediafireLinks.find(x => x.id === id);
-            if(!m) return;
+            const item = state.mediafireLinks.find(x => x.id === id);
+            if (!item) return;
             populateCategoryDropdowns();
-            document.getElementById('editMediafireId').value = m.id;
-            document.getElementById('modalMediafireTitle').innerText = 'Edit Link MediaFire';
-            document.getElementById('mfName').value = m.name || '';
-            document.getElementById('mfUrl').value = m.url || '';
-            document.getElementById('mfCategory').value = m.category || 'Umum';
+            document.getElementById('editMediafireId').value = item.id;
+            document.getElementById('modalMediafireTitle').innerHTML = `
+                <span class="w-7 h-7 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                </span>
+                Edit Link MediaFire
+            `;
+            document.getElementById('mfName').value = item.name || '';
+            document.getElementById('mfUrl').value = item.url || '';
+            document.getElementById('mfCategory').value = item.category || 'Umum';
             openModal('modalMediafire');
         }
 
         function handleMediafireSubmit(e) {
             e.preventDefault();
             const editId = document.getElementById('editMediafireId').value;
-            const name = document.getElementById('mfName').value;
-            const url = document.getElementById('mfUrl').value;
+            const name = document.getElementById('mfName').value.trim();
+            const url = document.getElementById('mfUrl').value.trim();
             const category = document.getElementById('mfCategory').value || 'Umum';
 
             if (editId) {
-                const m = state.mediafireLinks.find(x => x.id === editId);
-                if (m) {
-                    m.name = name;
-                    m.url = url;
-                    m.category = category;
+                const target = state.mediafireLinks.find(x => x.id === editId);
+                if (target) {
+                    target.name = name;
+                    target.url = url;
+                    target.category = category;
+                    target.icon = 'mediafire';
                 }
+                showToast('Tautan berhasil diperbarui.');
             } else {
                 state.mediafireLinks.unshift({
                     id: 'mf-' + Date.now(),
                     name,
                     url,
-                    category
+                    category,
+                    icon: 'mediafire'
                 });
+                showToast('Tautan MediaFire disimpan.');
             }
 
             closeModal('modalMediafire');
@@ -440,56 +643,122 @@
         function deleteMediafire(id) {
             state.mediafireLinks = state.mediafireLinks.filter(x => x.id !== id);
             saveState();
+            showToast('Tautan dihapus.');
         }
 
         function copyUrlDirect(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                showToast();
-            }).catch(err => {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-                showToast();
-            });
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast('Link berhasil disalin!')).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
         }
 
-        function showToast() {
-            const toast = document.getElementById('toastCopy');
-            if(!toast) return;
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Link berhasil disalin!');
+        }
+
+        function showToast(msg = 'Berhasil!') {
+            const toast = document.getElementById('toastMessage');
+            const label = document.getElementById('toastText');
+            if (!toast || !label) return;
+            label.textContent = msg;
             toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 2000);
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2200);
         }
 
-        function exportJSON() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
-            const dlAnchor = document.createElement('a');
-            dlAnchor.setAttribute("href", dataStr);
-            dlAnchor.setAttribute("download", "mediafire_repository.json");
-            document.body.appendChild(dlAnchor);
-            dlAnchor.click();
-            dlAnchor.remove();
+        // Export clean projects.json schema with single unified icon key
+        function exportProjectsJSON() {
+            const projectsPayload = {
+                name: 'MediaFire Samples Packs',
+                author: 'arisplrfifteen',
+                icon: 'mediafire',
+                brandIcon: state.brandIcon || '',
+                categories: state.mediafireCategories,
+                projects: state.mediafireLinks.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    category: item.category || 'Umum',
+                    url: item.url,
+                    icon: 'mediafire'
+                }))
+            };
+
+            const blob = new Blob([JSON.stringify(projectsPayload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'projects.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('projects.json berhasil diekspor.');
         }
 
         function importJSON(event) {
-            const fileReader = new FileReader();
-            fileReader.onload = function (e) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
                 try {
-                    state = JSON.parse(e.target.result);
+                    const parsed = JSON.parse(e.target.result);
+                    const incomingItems = Array.isArray(parsed.projects)
+                        ? parsed.projects
+                        : (Array.isArray(parsed.mediafireLinks) ? parsed.mediafireLinks : []);
+
+                    const incomingCats = Array.isArray(parsed.categories)
+                        ? parsed.categories
+                        : (Array.isArray(parsed.mediafireCategories) ? parsed.mediafireCategories : state.mediafireCategories);
+
+                    state = {
+                        icon: 'mediafire',
+                        brandIcon: typeof parsed.brandIcon === 'string' ? parsed.brandIcon : state.brandIcon,
+                        mediafireCategories: incomingCats.length ? incomingCats : ['Umum'],
+                        mediafireLinks: incomingItems.map((item, idx) => ({
+                            id: item.id || `mf-imp-${Date.now()}-${idx}`,
+                            name: item.name || 'Untitled',
+                            url: item.url || '',
+                            category: item.category || 'Umum',
+                            icon: 'mediafire'
+                        }))
+                    };
+
                     saveState();
-                    alert("Data berhasil diimpor!");
+                    showToast('Data projects.json berhasil diimpor.');
                 } catch (err) {
-                    alert("Gagal membaca file JSON!");
+                    console.error(err);
+                    showToast('Format JSON tidak valid.');
+                } finally {
+                    event.target.value = '';
                 }
             };
-            fileReader.readAsText(event.target.files[0]);
+            reader.readAsText(file);
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function escapeAttr(str = '') {
+            return escapeHtml(str);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
             renderApp();
         });
     </script>
